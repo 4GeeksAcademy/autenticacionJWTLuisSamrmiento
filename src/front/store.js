@@ -1,8 +1,8 @@
-import { act } from "react";
-
-export const initialStore=()=>{
-  return{
+export const initialStore = () => {
+  return {
     message: null,
+    auth: false,
+    register: false,
     todos: [
       {
         id: 1,
@@ -15,7 +15,6 @@ export const initialStore=()=>{
         background: null,
       }
     ],
-    auth: false 
   }
 }
 
@@ -28,23 +27,25 @@ export default function storeReducer(store, action = {}) {
       };
       
     case 'add_task':
-
-      const { id,  color } = action.payload
-
+      const { id, color } = action.payload
       return {
         ...store,
         todos: store.todos.map((todo) => (todo.id === id ? { ...todo, background: color } : todo))
       };
 
-      case "set_auth":
-        return {
-          ...store,
-          auth: action.payload
-        };
-        
+    case "set_auth":
+      return {
+        ...store,
+        auth: action.payload
+      };
+    
+    case "set_register":
+      return {
+        ...store,
+        register: action.payload
+      };
+      
     default:
       throw Error('Unknown action.');
-    
-    
-  }    
+  }   
 }

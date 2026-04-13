@@ -3,6 +3,7 @@ import rigoImageUrl from "../assets/img/rigo-baby.jpg";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 import Form from "../components/Form.jsx";
 import { Navigate } from "react-router-dom";
+import FormRegister from "../components/FormRegister.jsx";
 
 
 export const Home = () => {
@@ -38,7 +39,12 @@ export const Home = () => {
 	return (
 		<div className="text-center mt-5">
 			<h1 className="display-4">Hello Rigo!!</h1>
-			{store.auth ? <Navigate to="/demo" />: <Form />}
+			{store.auth ? <Navigate to="/demo" /> : store.register ? <FormRegister /> : <Form />}
+			<button
+				className="btn btn-link"
+				onClick={() => dispatch({ type: "set_register", payload: !store.register })}>
+				{store.register ? "Already have an account? Login" : "No account? Register"}
+			</button>
 			<p className="lead">
 				<img src={rigoImageUrl} className="img-fluid rounded-circle mb-3" alt="Rigo Baby" />
 			</p>
