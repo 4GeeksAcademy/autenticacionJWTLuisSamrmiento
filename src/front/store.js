@@ -1,3 +1,5 @@
+import { act } from "react";
+
 export const initialStore=()=>{
   return{
     message: null,
@@ -12,7 +14,8 @@ export const initialStore=()=>{
         title: "Do my homework",
         background: null,
       }
-    ]
+    ],
+    auth: false 
   }
 }
 
@@ -32,7 +35,16 @@ export default function storeReducer(store, action = {}) {
         ...store,
         todos: store.todos.map((todo) => (todo.id === id ? { ...todo, background: color } : todo))
       };
+
+      case "set_auth":
+        return {
+          ...store,
+          auth: action.payload
+        };
+        
     default:
       throw Error('Unknown action.');
+    
+    
   }    
 }
